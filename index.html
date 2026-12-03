@@ -90,8 +90,32 @@
 
     <div class="footer-fixed">
         <strong>Source:</strong> data.gov.sg API<br>
-        Generated via sql.js & Tabulator
+        Generated via sql.js & Tabulator<br>
+        <span id="hitcount"></span>
     </div>
+
+    <script>
+      // Self-hosted unique-visitor counter. It is a JS beacon, not an <img>, so
+      // crawlers that fetch the page without running scripts are not counted.
+      // Owner opt-out: open the page once with ?me=1 — remembered in localStorage.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          if (q.get('me') === '1') localStorage.setItem('sh_me', '1');
+          if (localStorage.getItem('sh_me') === '1') return;
+        } catch (e) {}
+        var b = new Image();
+        b.src = 'https://elitedesk.tail7e19e1.ts.net/hits/px.gif?p=' +
+                encodeURIComponent(location.pathname);
+      })();
+      fetch('https://elitedesk.tail7e19e1.ts.net/hits/count.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var el = document.getElementById('hitcount');
+          if (el) el.textContent = d.uniques.toLocaleString() + ' unique visitors';
+        })
+        .catch(function () {});
+    </script>
 </body>
 </html>
            
